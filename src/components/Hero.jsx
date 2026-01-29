@@ -34,10 +34,10 @@ const GlobalTheme = createGlobalStyle`
 `;
 
 const HeroSection = styled.section`
-  padding: 100px 2rem;
+  padding: 120px 1.5rem 60px;
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
   min-height: 100vh;
   box-sizing: border-box;
 `;
@@ -50,11 +50,17 @@ const BentoGrid = styled.div`
   grid-auto-rows: 160px;
   gap: 1.5rem;
 
-  @media (max-width: 1100px) { grid-template-columns: repeat(3, 1fr); }
-  @media (max-width: 768px) { display: flex; flex-direction: column; }
+  @media (max-width: 1100px) { 
+    grid-template-columns: repeat(3, 1fr); 
+  }
+  
+  @media (max-width: 768px) { 
+    display: flex; 
+    flex-direction: column;
+    gap: 1rem;
+  }
 `;
 
-// --- CARD BASE CON CENTRATURA TOTALE ---
 const Card = styled(motion.div)`
   background: var(--card-bg);
   border: 1px solid var(--card-border);
@@ -62,11 +68,33 @@ const Card = styled(motion.div)`
   padding: 2rem;
   display: flex;
   flex-direction: column;
-  justify-content: center; /* Centra verticalmente */
-  align-items: center;     /* Centra orizzontalmente */
-  text-align: center;      /* Centra il testo interno */
+  justify-content: center;
+  align-items: center;
+  text-align: center;
   overflow: hidden;
   box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+`;
+
+const MainHeroCard = styled(Card)`
+  grid-column: span 3;
+  grid-row: span 2;
+  flex-direction: row;
+  gap: 3rem;
+  text-align: left;
+  align-items: center;
+  justify-content: flex-start;
+
+  @media (max-width: 1100px) {
+    grid-column: span 3;
+  }
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    text-align: center;
+    padding: 3rem 2rem;
+    gap: 2rem;
+    height: auto;
+  }
 `;
 
 const PortraitPhoto = styled(motion.div)`
@@ -75,9 +103,15 @@ const PortraitPhoto = styled(motion.div)`
   height: 250px; 
   border-radius: 30px;
   overflow: hidden;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
   border: 4px solid var(--card-bg);
   img { width: 100%; height: 100%; object-fit: cover; }
+
+  @media (max-width: 768px) {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%; /* Diventa tonda su mobile per risparmiare spazio */
+  }
 `;
 
 const SocialIcon = styled.a`
@@ -109,19 +143,19 @@ export default function Layout() {
             <HeroSection>
                 <BentoGrid>
 
-                 
-                    <Card style={{ gridColumn: 'span 3', gridRow: 'span 2', flexDirection: 'row', gap: '3rem' }}>
+                    {/* 1. HERO PRINCIPALE (MODIFICATA) */}
+                    <MainHeroCard>
                         <PortraitPhoto whileHover={{ scale: 1.02 }}>
                             <img src={miaFoto} alt="Gabriele" />
                         </PortraitPhoto>
-                        <div style={{ textAlign: 'left', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
                             <span style={{ color: 'var(--accent)', fontWeight: 800, fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '2px' }}>Full-stack Developer</span>
-                            <h1 style={{ fontSize: '4rem', margin: '0.5rem 0', fontWeight: 900, letterSpacing: '-3px' }}>Gabriele</h1>
-                            <p style={{ color: 'var(--text-sub)', fontSize: '1.2rem', lineHeight: 1.4, maxWidth: '450px', margin: 0 }}>
+                            <h1 style={{ fontSize: 'clamp(2.5rem, 6vw, 4rem)', margin: '0.5rem 0', fontWeight: 900, letterSpacing: '-3px' }}>Gabriele</h1>
+                            <p style={{ color: 'var(--text-sub)', fontSize: '1.1rem', lineHeight: 1.4, maxWidth: '450px', margin: 0 }}>
                                 Studente alla <b>Steve Jobs Academy</b>. Creo interfacce moderne e sistemi scalabili.
                             </p>
                         </div>
-                    </Card>
+                    </MainHeroCard>
 
                     {/* 2. STATS */}
                     <Card style={{ background: 'var(--accent)', border: 'none', color: 'white' }}>
@@ -133,7 +167,7 @@ export default function Layout() {
                     {/* 3. TIME */}
                     <Card>
                         <p style={{ fontWeight: 800, fontSize: '0.7rem', opacity: 0.5, letterSpacing: '1px', marginBottom: '10px' }}>LOCAL TIME</p>
-                        <h2 style={{ fontSize: '2.5rem', margin: 0, fontWeight: 700 }}>{time}</h2>
+                        <h2 style={{ fontSize: '2.2rem', margin: 0, fontWeight: 700 }}>{time}</h2>
                         <p style={{ fontSize: '0.8rem', color: 'var(--text-sub)', marginTop: '5px' }}>Catania, IT</p>
                     </Card>
 
@@ -141,7 +175,7 @@ export default function Layout() {
                     <Card style={{ gridColumn: 'span 2' }}>
                         <p style={{ fontWeight: 800, marginBottom: '1.2rem', fontSize: '0.7rem', opacity: 0.5, letterSpacing: '1px' }}>CORE STACK</p>
                         <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', justifyContent: 'center' }}>
-                            {['React', 'Next.js', 'Node.js', 'TS', 'PostgreSQL', 'Figma'].map(t => (
+                            {['React', 'Next.js', 'Node.js', 'PostgreSQL', 'Figma'].map(t => (
                                 <span key={t} style={{ background: 'var(--pill)', padding: '8px 16px', borderRadius: '12px', fontSize: '0.85rem', fontWeight: 600 }}>{t}</span>
                             ))}
                         </div>
