@@ -15,127 +15,87 @@ const GlobalTheme = createGlobalStyle`
   }
 
   [data-theme='dark'] {
-    --bg: #0b0b0b;
-    --card-bg: #161617;
-    --card-border: rgba(255, 255, 255, 0.08);
+    --bg: #000000;
+    --card-bg: #121212;
+    --card-border: rgba(255, 255, 255, 0.1);
     --text-main: #ffffff;
     --text-sub: #a1a1a6;
     --accent: #818cf8;
-    --pill: #252529;
+    --pill: #1c1c1e;
   }
 
   body {
     background-color: var(--bg);
-    color: var(--text-main);
-    transition: all 0.4s ease;
     margin: 0;
     font-family: 'SF Pro Display', -apple-system, sans-serif;
+    color: var(--text-main);
+    transition: all 0.3s ease;
   }
 `;
 
 const HeroSection = styled.section`
-  padding: 120px 1.5rem 60px;
+  padding: 120px 2rem 60px;
   display: flex;
   justify-content: center;
-  align-items: flex-start;
   min-height: 100vh;
   box-sizing: border-box;
 `;
 
 const BentoGrid = styled.div`
   display: grid;
-  max-width: 1300px;
+  max-width: 1200px;
   width: 100%;
+  /* Griglia 4 colonne */
   grid-template-columns: repeat(4, 1fr);
   grid-auto-rows: 160px;
-  gap: 1.5rem;
+  gap: 1.2rem;
 
-  @media (max-width: 1100px) { 
-    grid-template-columns: repeat(3, 1fr); 
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(2, 1fr);
   }
-  
-  @media (max-width: 768px) { 
-    display: flex; 
+  @media (max-width: 600px) {
+    display: flex;
     flex-direction: column;
-    gap: 1rem;
   }
 `;
 
 const Card = styled(motion.div)`
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 40px;
-  padding: 2rem;
+  border-radius: 32px;
+  padding: 1.8rem;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+  justify-content: space-between;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+  position: relative;
 `;
 
-const MainHeroCard = styled(Card)`
-  grid-column: span 3;
-  grid-row: span 2;
-  flex-direction: row;
-  gap: 3rem;
-  text-align: left;
-  align-items: center;
-  justify-content: flex-start;
+// --- ELEMENTI SPECIFICI ---
 
-  @media (max-width: 1100px) {
-    grid-column: span 3;
-  }
-
-  @media (max-width: 768px) {
-    flex-direction: column;
-    text-align: center;
-    padding: 3rem 2rem;
-    gap: 2rem;
-    height: auto;
-  }
-`;
-
-const PortraitPhoto = styled(motion.div)`
-  flex-shrink: 0;
-  width: 180px; 
-  height: 250px; 
-  border-radius: 30px;
+const BigAvatar = styled.div`
+  width: 160px;
+  height: 160px;
+  border-radius: 40px;
   overflow: hidden;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-  border: 4px solid var(--card-bg);
+  border: 5px solid var(--card-bg);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  margin-bottom: 1.5rem;
+  
   img { width: 100%; height: 100%; object-fit: cover; }
-
-  @media (max-width: 768px) {
-    width: 140px;
-    height: 140px;
-    border-radius: 50%; /* Diventa tonda su mobile per risparmiare spazio */
-  }
 `;
 
-const SocialIcon = styled.a`
-  width: 50px;
-  height: 50px;
-  border-radius: 15px;
+const Pill = styled.span`
   background: var(--pill);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  font-size: 1.2rem;
+  padding: 6px 14px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
   color: var(--text-main);
-  transition: 0.3s;
-  &:hover { background: var(--accent); color: white; transform: translateY(-3px); }
 `;
 
 export default function Layout() {
-    const [time, setTime] = useState(new Date().toLocaleTimeString());
-
-    useEffect(() => {
-        const timer = setInterval(() => setTime(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })), 1000);
-        return () => clearInterval(timer);
-    }, []);
+    const [theme] = useState('dark');
 
     return (
         <>
@@ -143,73 +103,57 @@ export default function Layout() {
             <HeroSection>
                 <BentoGrid>
 
-                    {/* 1. HERO PRINCIPALE (MODIFICATA) */}
-                    <MainHeroCard>
-                        <PortraitPhoto whileHover={{ scale: 1.02 }}>
-                            <img src={miaFoto} alt="Gabriele" />
-                        </PortraitPhoto>
-                        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-                            <span style={{ color: 'var(--accent)', fontWeight: 800, fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '2px' }}>Full-stack Developer</span>
-                            <h1 style={{ fontSize: 'clamp(2.5rem, 6vw, 4rem)', margin: '0.5rem 0', fontWeight: 900, letterSpacing: '-3px' }}>Gabriele</h1>
-                            <p style={{ color: 'var(--text-sub)', fontSize: '1.1rem', lineHeight: 1.4, maxWidth: '450px', margin: 0 }}>
-                                Studente alla <b>Steve Jobs Academy</b>. Creo interfacce moderne e sistemi scalabili.
+                    {/* 1. CARD IDENTITÀ (GRANDE) */}
+                    <Card
+                        style={{ gridColumn: 'span 2', gridRow: 'span 3' }}
+                        whileHover={{ y: -5 }}
+                    >
+                        <div>
+                            <BigAvatar>
+                                <img src={miaFoto} alt="Gabriele" />
+                            </BigAvatar>
+                            <h1 style={{ fontSize: '3rem', margin: '0 0 0.5rem', fontWeight: 800, letterSpacing: '-2px' }}>
+                                Gabriele
+                            </h1>
+                            <p style={{ fontSize: '1.2rem', color: 'var(--accent)', fontWeight: 600, margin: 0 }}>
+                                Full-stack Developer
                             </p>
                         </div>
-                    </MainHeroCard>
+                        <p style={{ color: 'var(--text-sub)', lineHeight: 1.6, fontSize: '1.05rem' }}>
+                            Studente alla <b>Steve Jobs Academy</b>. Appassionato di design system, performance web e animazioni fluide.
+                        </p>
+                    </Card>
 
-                    {/* 2. STATS */}
+                    {/* 2. CARD TECH STACK (ORIZZONTALE) */}
+                    <Card style={{ gridColumn: 'span 2', gridRow: 'span 1' }}>
+                        <p style={{ fontWeight: 800, fontSize: '0.8rem', opacity: 0.5, textTransform: 'uppercase' }}>Expertise</p>
+                        <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
+                            {['React', 'Next.js', 'TypeScript', 'Node.js', 'Framer'].map(t => <Pill key={t}>{t}</Pill>)}
+                        </div>
+                    </Card>
+
+                    {/* 3. CARD STATS (HIGHLIGHT) */}
                     <Card style={{ background: 'var(--accent)', border: 'none', color: 'white' }}>
-                        <span style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>🚀</span>
-                        <h2 style={{ fontSize: '3.5rem', margin: 0, color: 'white', lineHeight: 1 }}>12+</h2>
-                        <p style={{ fontWeight: 600, margin: '5px 0 0', fontSize: '0.8rem', opacity: 0.8 }}>PROGETTI</p>
+                        <p style={{ fontWeight: 700, margin: 0 }}>Progetti</p>
+                        <h2 style={{ fontSize: '4rem', margin: 0, color: 'white' }}>12+</h2>
                     </Card>
 
-                    {/* 3. TIME */}
+                    {/* 4. CARD LOCATION */}
                     <Card>
-                        <p style={{ fontWeight: 800, fontSize: '0.7rem', opacity: 0.5, letterSpacing: '1px', marginBottom: '10px' }}>LOCAL TIME</p>
-                        <h2 style={{ fontSize: '2.2rem', margin: 0, fontWeight: 700 }}>{time}</h2>
-                        <p style={{ fontSize: '0.8rem', color: 'var(--text-sub)', marginTop: '5px' }}>Catania, IT</p>
-                    </Card>
-
-                    {/* 4. TECH STACK */}
-                    <Card style={{ gridColumn: 'span 2' }}>
-                        <p style={{ fontWeight: 800, marginBottom: '1.2rem', fontSize: '0.7rem', opacity: 0.5, letterSpacing: '1px' }}>CORE STACK</p>
-                        <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', justifyContent: 'center' }}>
-                            {['React', 'Next.js', 'Node.js', 'PostgreSQL', 'Figma'].map(t => (
-                                <span key={t} style={{ background: 'var(--pill)', padding: '8px 16px', borderRadius: '12px', fontSize: '0.85rem', fontWeight: 600 }}>{t}</span>
-                            ))}
+                        <span style={{ fontSize: '2rem' }}>📍</span>
+                        <div>
+                            <h3 style={{ margin: 0 }}>Catania</h3>
+                            <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-sub)' }}>Italy, GMT+1</p>
                         </div>
                     </Card>
 
-                    {/* 5. SOCIAL */}
-                    <Card>
-                        <p style={{ fontWeight: 800, marginBottom: '1.2rem', fontSize: '0.7rem', opacity: 0.5, letterSpacing: '1px' }}>CONNECT</p>
-                        <div style={{ display: 'flex', gap: '12px' }}>
-                            <SocialIcon href="#">GH</SocialIcon>
-                            <SocialIcon href="#">LN</SocialIcon>
-                            <SocialIcon href="#">IG</SocialIcon>
+                    {/* 5. CARD DISPONIBILITÀ (WIDE) */}
+                    <Card style={{ gridColumn: 'span 2', background: 'var(--card-bg)' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                            <div style={{ width: 12, height: 12, background: '#22c55e', borderRadius: '50%', boxShadow: '0 0 10px #22c55e' }} />
+                            <p style={{ fontWeight: 700, margin: 0 }}>Disponibile per nuovi progetti</p>
                         </div>
-                    </Card>
-
-                    {/* 6. CURRENT PROJECT */}
-                    <Card style={{ gridColumn: 'span 2', border: '1px solid var(--accent)' }}>
-                        <span style={{ fontSize: '0.65rem', background: 'var(--accent)', color: 'white', padding: '4px 10px', borderRadius: '20px', fontWeight: 800 }}>WORKING ON</span>
-                        <h3 style={{ margin: '15px 0 5px', fontSize: '1.4rem' }}>Portfolio Bento 2026</h3>
-                        <p style={{ fontSize: '0.9rem', color: 'var(--text-sub)', margin: 0 }}>Interfaccia immersiva con React e Framer.</p>
-                    </Card>
-
-                    {/* 7. DISPONIBILITÀ */}
-                    <Card>
-                        <div style={{ width: 12, height: 12, background: '#22c55e', borderRadius: '50%', boxShadow: '0 0 12px #22c55e', marginBottom: '10px' }} />
-                        <p style={{ fontWeight: 700, margin: 0 }}>Available</p>
-                        <p style={{ fontSize: '0.75rem', color: 'var(--text-sub)', marginTop: '5px' }}>Freelance & Collaborazioni</p>
-                    </Card>
-
-                    {/* 8. EDUCATION */}
-                    <Card>
-                        <span style={{ fontSize: '1.5rem', marginBottom: '8px' }}>🎓</span>
-                        <p style={{ fontWeight: 700, fontSize: '0.9rem', margin: 0 }}>Steve Jobs Academy</p>
-                        <p style={{ fontSize: '0.75rem', color: 'var(--text-sub)', marginTop: '3px' }}>Catania, 24/26</p>
+                        <p style={{ fontSize: '0.9rem', color: 'var(--text-sub)', margin: '10px 0 0' }}>Hai un'idea? Creiamola insieme.</p>
                     </Card>
 
                 </BentoGrid>
